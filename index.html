@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Constelación de Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #a43a4e 0%, #7d1c67 100%);
+            color: #fff0f5;
+            font-family: 'Playfair Display', serif;
+            min-height: 100vh;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Animación de Corazones Cayendo --- */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ffb6c1;
+            font-size: 2em;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: fall 10s linear infinite;
+        }
+
+        .heart:nth-child(1) { left: 10%; font-size: 2.5em; animation-delay: 0s; animation-duration: 12s; }
+        .heart:nth-child(2) { left: 30%; font-size: 1.8em; animation-delay: 2s; animation-duration: 10s; }
+        .heart:nth-child(3) { left: 50%; font-size: 2.2em; animation-delay: 4s; animation-duration: 14s; }
+        .heart:nth-child(4) { left: 70%; font-size: 1.5em; animation-delay: 6s; animation-duration: 9s; }
+        .heart:nth-child(5) { left: 90%; font-size: 2.8em; animation-delay: 8s; animation-duration: 11s; }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 60px;
+            position: relative;
+            animation: galleryFadeIn 1.5s ease-in forwards;
+            animation-delay: 0.5s;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: scale(0);
+            opacity: 0;
+            animation: popIn 1s ease-out forwards;
+        }
+
+        .photo-frame:nth-child(1) { animation-delay: 1.0s; transform: rotate(-5deg) scale(0); }
+        .photo-frame:nth-child(2) { animation-delay: 1.3s; transform: rotate(3deg) scale(0); }
+        .photo-frame:nth-child(3) { animation-delay: 1.6s; transform: rotate(-8deg) scale(0); }
+        .photo-frame:nth-child(4) { animation-delay: 1.9s; transform: rotate(6deg) scale(0); }
+        .photo-frame:nth-child(5) { animation-delay: 2.2s; transform: rotate(-2deg) scale(0); }
+        
+        @keyframes popIn {
+            to { transform: rotate(var(--rotation, 0deg)) scale(1); opacity: 1; }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ffebcd;
+            font-size: 3.8em;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInScale 2s ease-out forwards;
+            animation-delay: 2.8s;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Estilo y animación para las frases en zigzag --- */
+        .phrases-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 900px;
+            margin-top: -30px;
+        }
+        
+        .phrase-item {
+            font-size: 1.3em;
+            line-height: 1.7;
+            color: #f7e1ed;
+            margin: 10px 20px;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInPhrase 0.9s ease-out forwards;
+            text-align: left;
+        }
+        
+        /* Posicionamiento en zigzag con márgenes */
+        .phrase-item:nth-child(2n) {
+            margin-left: 80px;
+            text-align: right;
+        }
+
+        @keyframes fadeInPhrase {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Retrasos escalonados para cada frase */
+        .phrase-item:nth-child(1) { animation-delay: 3.5s; }
+        .phrase-item:nth-child(2) { animation-delay: 3.9s; }
+        .phrase-item:nth-child(3) { animation-delay: 4.3s; }
+        .phrase-item:nth-child(4) { animation-delay: 4.7s; }
+        .phrase-item:nth-child(5) { animation-delay: 5.1s; }
+        .phrase-item:nth-child(6) { animation-delay: 5.5s; }
+        .phrase-item:nth-child(7) { animation-delay: 5.9s; }
+        .phrase-item:nth-child(8) { animation-delay: 6.3s; }
+        .phrase-item:nth-child(9) { animation-delay: 6.7s; }
+        .phrase-item:nth-child(10) { animation-delay: 7.1s; }
+        .phrase-item:nth-child(11) { animation-delay: 7.5s; }
+        .phrase-item:nth-child(12) { animation-delay: 7.9s; }
+        .phrase-item:nth-child(13) { animation-delay: 8.3s; }
+        .phrase-item:nth-child(14) { animation-delay: 8.7s; }
+        .phrase-item:nth-child(15) { animation-delay: 9.1s; }
+        /* Nuevas frases */
+        .phrase-item:nth-child(16) { animation-delay: 9.5s; }
+        .phrase-item:nth-child(17) { animation-delay: 9.9s; }
+        .phrase-item:nth-child(18) { animation-delay: 10.3s; }
+
+
+        @media (max-width: 768px) {
+            .photo-frame {
+                width: 160px;
+                height: 160px;
+            }
+            h1 {
+                font-size: 3em;
+            }
+            .phrase-item {
+                font-size: 1.2em;
+                margin: 8px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-frame {
+                width: 120px;
+                height: 120px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            .phrase-item {
+                font-size: 1em;
+                margin: 5px 10px;
+            }
+            .phrase-item:nth-child(2n) {
+                margin-left: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container">
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+    </div>
+
+    <div class="main-content">
+        <div class="photo-gallery">
+            <div class="photo-frame"><img src="1.jpg" alt="Recuerdo 1"></div>
+            <div class="photo-frame"><img src="2.jpg" alt="Recuerdo 2"></div>
+            <div class="photo-frame"><img src="3.jpg" alt="Recuerdo 3"></div>
+            <div class="photo-frame"><img src="4.jpg" alt="Recuerdo 4"></div>
+            <div class="photo-frame"><img src="5.jpg" alt="Recuerdo 5"></div>
+        </div>
+
+        <h1>Mi amor, mi vida...</h1>
+
+        <div class="phrases-container">
+            <p class="phrase-item">Eres la niña de mis ojos.</p>
+            <p class="phrase-item">Mi mirada ha recuperado su brillo por ti.</p>
+            <p class="phrase-item">Eres la dueña de mi corazón.</p>
+            <p class="phrase-item">Devolviste la luz a mi vida.</p>
+            <p class="phrase-item">Amo cada detalle de ti.</p>
+            <p class="phrase-item">Me encantan tus cachetitos.</p>
+            <p class="phrase-item">Amo el brillo de tus ojitos.</p>
+            <p class="phrase-item">Adoro tus ojitos hermosos.</p>
+            <p class="phrase-item">Me encanta tu forma de ser.</p>
+            <p class="phrase-item">Eres la niña de mis sueños.</p>
+            <p class="phrase-item">Eres el motivo de mi sonrisa.</p>
+            <p class="phrase-item">Tu luz ilumina mi camino.</p>
+            <p class="phrase-item">Cada momento a tu lado es mi lugar favorito.</p>
+            <p class="phrase-item">Eres mi paz en medio del caos.</p>
+            <p class="phrase-item">Te amo, hoy y siempre.</p>
+            <p class="phrase-item">Eres una mujer increible.</p>
+            <p class="phrase-item">Amo tus ojitos.</p>
+        </div>
+    </div>
+</body>
+</html>
